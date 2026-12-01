@@ -3971,3 +3971,21 @@ title "Planning & Transportation Commission Meeting - November 18, 2026", 3 h 40
 - Repeat of 10/19: the copied-forward `lg.py` was launched with bare `python3 -I` and died on `import pypdf`. The
   recipe (`uv run -q --no-project --with pypdf --with pymupdf python -I …`) belongs in the launch command that gets
   copied, not only in this file.
+
+## 2026-12-01 — The day-after captions route (10/06) didn't work: no captions, and the audio stream was throttled to zero
+
+The 11/30 Council meeting (3142, PR #46, Item 13 450 Lytton) was checked about 17 hours after it ended. Video
+TEF3EnLEbqc was identity-checked ("City Council Meeting - November 30, 2026", 4 h 57 m), but the 10/06 route failed at
+every step:
+- **YouTube had no English auto-captions**: "There are no subtitles for the requested languages". The video's
+  `upload_date` was 20261201, so the upload, not the meeting, starts the captions clock.
+- **The agenda had no `data-videolocation` offsets.**
+- **The audio pull stalled.** With plain `yt-dlp@latest --js-runtimes node`, n-challenge solving failed. `--download-sections` stalled at
+  512 KB. Adding `--with yt-dlp-ejs --remote-components ejs:github` got a direct `-g` URL. `player_client=tv,web_safari`
+  failed with "page needs to be reloaded". But `ffmpeg -ss … -i <url>` still wrote 0 bytes in 10 minutes.
+
+- **10/06's "check the next morning" is a fact about that day's upload, not a guarantee.** If captions are absent,
+  record the outcome as *unread*, comment the video id on the PR, and retry the next run. Don't spend more than
+  one bounded attempt on the audio.
+- macOS has no `timeout`. Run long fetches with `run_in_background` or with ffmpeg's own `-rw_timeout`, so a stalled
+  stream doesn't use up the whole Bash budget.

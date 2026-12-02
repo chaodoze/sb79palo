@@ -124,6 +124,23 @@ Running list of authoritative source material for the SB 79 / Palo Alto coverage
   decided.** This is a scheduled 11/30 public hearing (notice in the Daily Post 11/20). The outcome
   needs the 11/30 video or minutes. Routed to **PR (2026-11-20)**.
   https://cityofpaloalto.primegov.com/Public/CompiledDocument/22102
+  **Outcome (2026-12-02): DRAFT Action Minutes 22196** (posted to PrimeGov 3142 on 12/1, 4 pp.,
+  read in full): Item 13, motion Stone / second Veenker, **PASSED 7-0** (all seven present in
+  person), to (1) find the project CEQA-exempt under PRC §21080.66 (AB 130); (2) approve the
+  Streamlined Housing Development Review per the Draft Record of Land Use Action (Att. B); (3) approve
+  the **$5.5 M** Alta loan (Att. I) with FY27 BAO amendments (Fund 233 +$2.5 M, Fund 234 +$3.0 M);
+  (4) approve the ground-lease option (Att. G). Adjourned 10:16 PM. The minutes do **not** mention SB 79.
+  ⚠️ *Draft* minutes, not yet approved by Council; video TEF3EnLEbqc not reviewed (no captions as of
+  12/1). Same minutes: consent Items 4–12 passed 7-0, including **Item 4, approval of the 11/9 and
+  11/16 minutes** (relevant to PRs #33/#45) and Item 11 SB 9 ordinance second reading (not SB 79).
+  https://cityofpaloalto.primegov.com/Public/CompiledDocument/22196
+  Press: **Palo Alto Weekly / Riley Cooke, "Palo Alto approves affordable housing project on downtown
+  parking lot," 2026-12-01**, republished by San José Spotlight (read 12/2): "unanimously approved";
+  50-year $1/yr ground lease; construction est. fall 2028, $73.3 M. **Zero SB 79 mentions**; it
+  attributes the absence of a parking minimum to state law near Caltrain (that's AB 2097, not SB 79)
+  and notes Downtown Vibrancy's lawsuit over Lot T was rejected in August and is on appeal (a
+  parking-lot-use challenge, not an SB 79 one). Leads only.
+  https://sanjosespotlight.com/palo-alto-approves-affordable-housing-project-on-downtown-parking-lot/
 
 > **⚠️ Fetching paloalto.gov — send an honest CLI user-agent, not a browser one.** Corrected
 > 2026-08-12, reversing the standing advice. The domain sits behind Akamai, which **allows**

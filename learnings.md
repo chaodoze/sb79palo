@@ -3918,3 +3918,74 @@ in a per-run cache directory outside the repo, so the fix never landed anywhere 
   download before blaming the parser, and grep the HTML.
 - The 84 MB MV Climate Forward plan (3368 Att 26), which 11/06 left "truncated, unchecked", read cleanly with a
   900-second timeout: 300 K characters, zero SB 79 hits.
+
+## 2026-11-14 — Legistar's "downloaded N/N" counted attempts, and four real PDFs came back as 1,245-byte HTML
+
+Mountain View Council 11/17 (Legistar event 3369) was re-modified today, so `lg.py` swept it again. It printed
+`downloaded 52/52 urls`, but four `legistar1.granicus.com/mountainview/attachments/<guid>.pdf` files had been saved as a
+**1,245-byte XHTML error page**: 6.3 ATT 15 Public Comment, 6.3 Council Report, 4.3 ATT 1 and the 4.7 Council Report.
+pypdf rejected them as "invalid pdf header" (stderr only), and the hit list silently left them out. ATT 15 carried
+**4 SB 79 hits** in yesterday's sweep, so a reader of today's output would have concluded those hits were gone. A
+plain retry a few minutes later returned `200 application/pdf` at full size for all four (514 KB to 11.8 MB), and the
+hits were unchanged.
+
+- The 11/05 rule ("count downloaded files against the URL list") was implemented as a count of *curl jobs*, which is
+  always N/N. Count **files that start with `%PDF`** (or are a known non-PDF type) instead, and retry the rest before
+  grepping.
+- Same 1.1 KB-HTML-on-a-200 shape as PrimeGov's "Document Not Found" (8/14), but on Granicus and **transient**. So a
+  tiny HTML body there means retry, not link rot. Only call it rot if the retry fails too.
+- A hit that disappears between two sweeps of the same, unchanged attachment is an instrument failure until proven
+  otherwise. Diff the per-file hit list against the previous run's.
+
+## 2026-11-17 — A browser user-agent made 16 touched paloalto.gov pages read as "0 SB 79", and one of them was the finding
+
+The `paloalto.gov` sitemap touched 16 pages on 11/16. The first pass grepped them with a Chrome UA (copied from the
+press script) and printed `0 hits` for all 16 at **~280 characters each**. Those were Akamai's "Access Denied" 403
+pages, not the city's. PRIMARY-SOURCES has said since 2026-08-12 that paloalto.gov **blocks browser-shaped UAs and
+allows plain `curl`**. A plain-curl refetch returned 200 at 270–360 KB for all 16. One of them, **2455 El Camino Real**,
+is the city's first project page for a July SB 79 filing (26PLN-00328, "Major AR submittal 10/21/2026") → PR #44.
+
+- `misc.py` lists touched URLs but does not fetch them. The fetch was improvised each day, so the UA rule lived in a doc
+  and not in code. Fetch touched pages inside `misc.py` with curl's default UA, and print the HTTP status and byte
+  count beside each hit count.
+- **A grep result on a body under ~1 KB is not a result.** Treat it as a failed fetch, the same as Legistar's
+  1,245-byte HTML (11/14) and PrimeGov's 1.1 KB "Document Not Found" (8/14).
+- Earlier logs that say "N touched, zero SB 79" for paloalto.gov pages (e.g. 11/14: 14 touched, incl. the 531
+  Stanford project page) may share this flaw. Their status codes weren't recorded. Re-check any touched
+  `/Current-Planning/Projects/` page from those runs before treating it as clean.
+- Project pages are a primary-record surface the sweep was not watching for. List
+  `/Current-Planning/Projects/` URLs from the sitemap each run and diff them against the last run.
+
+## 2026-11-21 — Two runs held the PTC 11/18 video id in their own data and never wrote it down
+
+`watch_next.pa-ptc-1118` said: *"Next run: get videoUrl from 3085 agenda page; outcome is tier (a)."* The 11/19 and
+11/20 runs both saved `pg_palo-alto.json` with `"videoUrl": "qrzuapADSJI"` on meeting 3085. But `pg.py` prints a
+meeting only when its **document set** changes, and 3085's set didn't change. So neither run surfaced the video, and the
+instruction went unread for two days. Today's run identity-checked it against agenda page template 20395 (YouTube
+title "Planning & Transportation Commission Meeting - November 18, 2026", 3 h 40 m) and commented it on PR #43.
+
+- **A `watch_next` entry that says "next run: do X" is an instruction, not background.** Before the sweep, grep
+  `watch_next` for "Next run" / "After <date>" entries whose date has passed, and do them or carry them forward on purpose.
+- `pg.py` should print `videoUrl` for any meeting whose `dateTime` is in the past and whose id appears in `watch_next`,
+  whether or not its documents changed. A video posting is an event, even with no new documents.
+- Repeat of 10/19: the copied-forward `lg.py` was launched with bare `python3 -I` and died on `import pypdf`. The
+  recipe (`uv run -q --no-project --with pypdf --with pymupdf python -I …`) belongs in the launch command that gets
+  copied, not only in this file.
+
+## 2026-12-01 — The day-after captions route (10/06) didn't work: no captions, and the audio stream was throttled to zero
+
+The 11/30 Council meeting (3142, PR #46, Item 13 450 Lytton) was checked about 17 hours after it ended. Video
+TEF3EnLEbqc was identity-checked ("City Council Meeting - November 30, 2026", 4 h 57 m), but the 10/06 route failed at
+every step:
+- **YouTube had no English auto-captions**: "There are no subtitles for the requested languages". The video's
+  `upload_date` was 20261201, so the upload, not the meeting, starts the captions clock.
+- **The agenda had no `data-videolocation` offsets.**
+- **The audio pull stalled.** With plain `yt-dlp@latest --js-runtimes node`, n-challenge solving failed. `--download-sections` stalled at
+  512 KB. Adding `--with yt-dlp-ejs --remote-components ejs:github` got a direct `-g` URL. `player_client=tv,web_safari`
+  failed with "page needs to be reloaded". But `ffmpeg -ss … -i <url>` still wrote 0 bytes in 10 minutes.
+
+- **10/06's "check the next morning" is a fact about that day's upload, not a guarantee.** If captions are absent,
+  record the outcome as *unread*, comment the video id on the PR, and retry the next run. Don't spend more than
+  one bounded attempt on the audio.
+- macOS has no `timeout`. Run long fetches with `run_in_background` or with ffmpeg's own `-rw_timeout`, so a stalled
+  stream doesn't use up the whole Bash budget.

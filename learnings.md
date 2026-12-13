@@ -3989,3 +3989,18 @@ every step:
   one bounded attempt on the audio.
 - macOS has no `timeout`. Run long fetches with `run_in_background` or with ffmpeg's own `-rw_timeout`, so a stalled
   stream doesn't use up the whole Bash budget.
+
+## 2026-12-13 — Legistar web API 403s; a re-point can rot again within days
+
+- **`webapi.legistar.com` returned an Akamai "Access Denied" 403 for every Mountain View / Sunnyvale query.**
+  This is the first time in this project. `lg.py` crashed on the HTML body (`JSONDecodeError`) instead of reporting it. A browser-UA
+  retry was blocked as access-control evasion, which is correct: the 2026-08-29 rule is that we don't defeat access controls. Record MV/SV as
+  **unscanned for the window**, not as "0 hits". Carry the gap into the next run's window, so the next run still covers
+  12/03 onward for those two cities. Make `lg.py` print the HTTP status and body size before parsing.
+- **A recompiled document id can be recompiled again.** Atherton meeting 567 went 7820/7823 → 7828/7829 (re-pointed 12/03,
+  f4ed67d) → 7834/7835 ten days later. A re-pointed id is no more stable than the original. Each re-point should also cite
+  the stable meeting route, so the next rotation leaves a working link. The rot check found it this time only because
+  `pg.py` reports removals against `seen_meeting_docs`. Keep that diff in every run.
+- **The zsh word-split trap bit again in an ad-hoc loop.** `for i in $PA` in zsh iterated once over the whole string,
+  so 43 Palo Alto PDFs silently didn't download and the first grep pass covered only the other cities. Count downloaded files
+  against the job list before grepping, and wrap ad-hoc loops in `bash -c` (as `run.sh` already does).

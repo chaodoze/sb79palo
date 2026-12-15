@@ -134,6 +134,21 @@ Running list of authoritative source material for the SB 79 / Palo Alto coverage
   12/1). Same minutes: consent Items 4–12 passed 7-0, including **Item 4, approval of the 11/9 and
   11/16 minutes** (relevant to PRs #33/#45) and Item 11 SB 9 ordinance second reading (not SB 79).
   https://cityofpaloalto.primegov.com/Public/CompiledDocument/22196
+  **Summary Minutes 22335 (posted to PrimeGov 3142 on 2026-12-15, 13 pp., read in full 12/15).**
+  These are the narrative minutes, and they **do** discuss SB 79 (the 22196 Action Minutes did not).
+  No DRAFT stamp, but no Council approval of them is on record yet. Item 13 is on pp. 7–12. p. 8
+  (staff presentation, paraphrased by the Clerk): "SB 79, effective July 1, 2026, applies to the
+  site and, because the property is City-owned, allows development standards including a 65-foot
+  height limit, density of 100 dwelling units per acre, and residential FAR of 3.0." Density bonus
+  ceiling stated as 5.6 FAR / 98 ft, vs. proposed 3.89 FAR / 66.5 ft. p. 10: "Councilmember Lauing
+  asked whether SB 79 already applied to the site. Director Lait confirmed that it did and explained
+  that **the City's implementing ordinance had carved out City-owned properties**. He stated that the
+  project's seven concessions are items that cannot meet SB 79 standards…" Motion text and
+  **7-0** vote (Stone/Veenker) match 22196. ⚠️ This is the Director's oral explanation as the Clerk
+  summarized it. It is still **not** the ordinance section. It supports the staff-report reading
+  (City-owned parcels are outside the June 15 reduced standards), but item 1 of the PR #46 checklist
+  (read the adopted TOD Combining District text) stays open.
+  https://cityofpaloalto.primegov.com/Public/CompiledDocument/22335
   Press: **Palo Alto Weekly / Riley Cooke, "Palo Alto approves affordable housing project on downtown
   parking lot," 2026-12-01**, republished by San José Spotlight (read 12/2): "unanimously approved";
   50-year $1/yr ground lease; construction est. fall 2028, $73.3 M. **Zero SB 79 mentions**; it

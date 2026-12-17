@@ -4004,3 +4004,19 @@ every step:
 - **The zsh word-split trap bit again in an ad-hoc loop.** `for i in $PA` in zsh iterated once over the whole string,
   so 43 Palo Alto PDFs silently didn't download and the first grep pass covered only the other cities. Count downloaded files
   against the job list before grepping, and wrap ad-hoc loops in `bash -c` (as `run.sh` already does).
+
+## 2026-12-17 — Bot challenges block most city APIs at once; an empty response is not "all meetings gone"
+
+- **Cloudflare/Akamai bot challenges blocked most fetches at the same time.** PrimeGov (all four cities: "Attention Required! | Cloudflare"
+  403), Los Altos CivicClerk ("Just a moment..." 403), HCD's SB 79 page and MPO advisory, ABAG's SB 79 summary, PA Online and CalMatters
+  feeds (403 challenge pages), and Legistar again (since 12/13). example.com, paloalto.gov, Menlo Park, Almanac, MV Voice, RWC Pulse, Daily
+  Post, SJ Spotlight and gov.ca.gov still returned 200. Following the 2026-08-29 / 2026-12-13 rule, we tried **no UA or route bypass**. We recorded these
+  sources as **unscanned for the window**, and the next run must cover 12/16 onward for them (Legistar from 12/03).
+- **`pg.py` turned a block into a false "GONE" for every meeting** (242 PA, 104 SC, 79 ATH, 3 RWC). It printed
+  `ERR ... Expecting value` and then still ran the evaporated-meeting diff against an empty calendar. The three-way diff
+  (added / removed / gone) is only valid if every API call returned JSON. **If any city call fails, skip that city's diff and never
+  write its snapshot into `seen_meeting_docs`**. Otherwise the next run would treat 400+ seen meetings as NEW (or, worse,
+  as removals and link rot). `misc.py` (Los Altos) and `lg.py` crashed outright on the HTML body. Print the HTTP status and size first, then
+  parse the JSON.
+- **Do not advance `seen_meeting_docs` / `los-altos-civicclerk` on a blocked run.** Only the date watermark moves. The blocked sources go into
+  `run_gaps` so the next run widens its window for them.

@@ -4020,3 +4020,16 @@ every step:
   parse the JSON.
 - **Do not advance `seen_meeting_docs` / `los-altos-civicclerk` on a blocked run.** Only the date watermark moves. The blocked sources go into
   `run_gaps` so the next run widens its window for them.
+
+## 2026-12-27 — A hard-coded end date hid every Los Altos meeting after December 31
+
+The Los Altos sweep asks CivicClerk for events between two literal dates, and the end date was **2026-12-31**. Runs
+from 12/20 to 12/26 logged "Los Altos 63 events, no changes". That was true of the query and silent about January. Extending the end
+date to 2/28/2027 returned **87** events, 24 of them unseen. Two had documents, both published 12/22, five days
+before we saw them. Both turned out to be cancellation notices (ZA 1/6 and PC 1/7), so nothing was missed this time.
+
+- **A forward-looking sweep needs a rolling end date, not a literal.** `misc.py` now uses today + 75 days. A
+  constant event count day after day is the tell: a live calendar grows, a closed window can't.
+- PrimeGov was not affected: `pg.py` already queries `ListUpcomingMeetings` plus the 2027 archive.
+- `lg.py` now prints "BLOCKED/non-JSON … UNSCANNED" for each city instead of crashing on the Legistar 403 page. That was
+  the 12/13 recommendation, but it had never been applied to the script each run copies forward.

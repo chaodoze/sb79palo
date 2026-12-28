@@ -4033,3 +4033,17 @@ before we saw them. Both turned out to be cancellation notices (ZA 1/6 and PC 1/
 - PrimeGov was not affected: `pg.py` already queries `ListUpcomingMeetings` plus the 2027 archive.
 - `lg.py` now prints "BLOCKED/non-JSON … UNSCANNED" for each city instead of crashing on the Legistar 403 page. That was
   the 12/13 recommendation, but it had never been applied to the script each run copies forward.
+
+## 2026-12-28 — Three July window filings surfaced in a staff report that never says "SB 79"
+
+The ARB 1/7/2027 Director's Report (#2612-7185, p. 2) lists 414 California Ave, 525 Hamilton Ave and 2497 High St as newly
+submitted projects. All three are on the city's 8/04 list of nine July pre-applications. The report has **zero** "SB 79" hits. The
+sweep caught it only because the 2497 High entry gives its zoning as "Transit Oriented Development Combining District", which the
+wider pattern in `grep.py` matches. A report listing just the other two would have been logged as zero hits.
+
+- **Grep for the tracked addresses and record numbers, not only the statute.** Once a project is filed, the city describes it by
+  address, `26PLN-` number and "Streamlined Housing". `grep.py` in the run directory now also matches the nine window addresses.
+- **Read every ARB Director's Report "Recently Submitted Projects" list in full.** It showed these three while the sitemap's
+  `/Current-Planning/Projects/` list had no page for 525 Hamilton or 2497 High, and the 414 California page still described the
+  2025 rezoning request.
+- An address match shows the same site, not the same application. Say so, and leave the filing date and governing rules open.

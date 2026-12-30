@@ -4047,3 +4047,19 @@ wider pattern in `grep.py` matches. A report listing just the other two would ha
   `/Current-Planning/Projects/` list had no page for 525 Hamilton or 2497 High, and the 414 California page still described the
   2025 rezoning request.
 - An address match shows the same site, not the same application. Say so, and leave the filing date and governing rules open.
+
+## 2026-12-30 — Mountain View adopted its SB 79 exclusion on Oct 13, and we waited 78 days for Legistar to say so
+
+`watch_next.mv-1013` said "After 10/13: new tier-(a) adoption finding (video/minutes)". Every later run checked only Legistar, saw
+"Draft, 0 history rows", and moved on. After 12/13 Legistar returned 403 and the runs logged "MV/SV UNSCANNED". Meanwhile the city's YouTube
+channel had the full meeting with automatic captions, posted 10/14. The adoption (7–0, Consent Item 4.1) took one search and one caption
+download to find. The live page said "not adopted" the whole time. A press story on a *different* vote (12/8 register update) is what led us there.
+
+- **A blocked or silent agenda system is not the only official record.** The city's own YouTube channel is a separate public source. For
+  Mountain View, list the channel (`UCqIcZ_rpRhA3dWnfCOuuU1g`, `/videos` and `/streams`) and grep the captions of each new Council and EPC meeting:
+  `uvx yt-dlp@latest --skip-download --write-auto-subs --sub-langs en --sub-format vtt <url>`. This is reading a different public source. It does
+  not mean getting around the Legistar block, which we still leave alone.
+- **Consent items are easy to verify from captions** when an ordinance is on them, because the mover reads the full title aloud.
+- **Captions are not always there.** Sunnyvale's 12/1 and 12/8 meetings had none, so Sunnyvale stays unscanned.
+- **A dated watch item whose date has passed needs an answer or a new route.** "Still Draft" five runs in a row is the signal to try another source.
+- `legistar1.granicus.com` attachment PDFs also returned 403 to curl today, so cited Mountain View PDFs can't be re-checked by script.

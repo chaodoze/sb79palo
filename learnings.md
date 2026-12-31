@@ -4063,3 +4063,16 @@ download to find. The live page said "not adopted" the whole time. A press story
 - **Captions are not always there.** Sunnyvale's 12/1 and 12/8 meetings had none, so Sunnyvale stays unscanned.
 - **A dated watch item whose date has passed needs an answer or a new route.** "Still Draft" five runs in a row is the signal to try another source.
 - `legistar1.granicus.com` attachment PDFs also returned 403 to curl today, so cited Mountain View PDFs can't be re-checked by script.
+
+## 2026-12-31 — Captions spell the statute "SP79", and a grep that passes can still be undercounting
+
+The 10/20 Mountain View Council captions (`jkhXV7GEi4c`, commission interviews, hard to follow and apparently machine-translated) contain five
+SB 79 mentions. The day's pattern (`sb ?-?79`) found two on separate caption lines. Two others were written "SP79", and one was "SB 79–this"
+with an en dash. A second, wider shell grep reported **1** for the same file. We noticed only because we had already read more hits than that.
+
+- **Search captions as joined text, not line by line, and allow speech-to-text variants** (SP79, SB-79, "seventy-nine").
+  `cap.py` in the run directory does both. Rechecking the 11/10, 11/17 and 12/15 captions with it left the earlier results unchanged.
+- **Check a count against hits you have already read.** If it is lower, the search is wrong, not the file.
+- Caption files can appear later or fail once with HTTP 429. The 10/20 and 10/27 captions missing on 12/30 downloaded today; 10/20 needed one retry.
+- **The next agenda can answer an open question about the last meeting.** Whether the 11/16 vote on 470 Olive was a first or second reading stayed
+  open for six weeks because neither set of minutes said. The 1/11 agenda title states it outright: "FIRST READING: November 16, 2026".

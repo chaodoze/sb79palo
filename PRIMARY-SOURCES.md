@@ -133,7 +133,13 @@ Running list of authoritative source material for the SB 79 / Palo Alto coverage
   ⚠️ *Draft* minutes, not yet approved by Council; video TEF3EnLEbqc not reviewed (no captions as of
   12/1). Same minutes: consent Items 4–12 passed 7-0, including **Item 4, approval of the 11/9 and
   11/16 minutes** (relevant to PRs #33/#45) and Item 11 SB 9 ordinance second reading (not SB 79).
-  https://cityofpaloalto.primegov.com/Public/CompiledDocument/22196
+  ~~CompiledDocument/22196~~ (draft, unpublished by 2027-01-01; now an HTTP 200 "Document Not Found" page)
+  **SIGNED Action Minutes 22406** (published 2026-12-31, 6 pp. incl. a 2-p. DocuSign certificate; read in
+  full 2027-01-01) replace the draft. Word-level diff against our saved 22196: only the DRAFT stamps
+  went and the signatures came. Item 13 is unchanged, **7-0**. Signed 12/31 by Mayor Veenker and the
+  City Clerk. Council approved the 11/30 minutes on 2026-12-14, consent Item 4, 7-0 (per the 12/14
+  DRAFT Action Minutes 22361).
+  https://cityofpaloalto.primegov.com/Public/CompiledDocument/22406
   **Summary Minutes 22335 (posted to PrimeGov 3142 on 2026-12-15, 13 pp., read in full 12/15).**
   These are the narrative minutes, and they **do** discuss SB 79 (the 22196 Action Minutes did not).
   No DRAFT stamp, but no Council approval of them is on record yet. Item 13 is on pp. 7–12. p. 8
